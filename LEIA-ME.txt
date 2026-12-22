@@ -1,0 +1,29 @@
+JL CRIATIVA — CATÁLOGO ONLINE (SUPABASE)
+=========================================
+
+O que foi preparado:
+- Site público consulta o catálogo no Supabase (com fallback para os 104 produtos locais).
+- Painel admin usa autenticação Supabase.
+- CRUD de produtos na tabela public.products.
+- Upload de imagens para o bucket product-images.
+- RLS: visitantes só leem produtos visíveis; apenas usuários em admin_users podem editar.
+- Bootstrap seguro: somente o e-mail informado na configuração entra na allowlist e ganha papel de administrador ao criar a conta.
+
+CONFIGURAÇÃO DO BANCO
+1. Extraia o ZIP em uma pasta no Windows.
+2. Abra PowerShell nessa pasta.
+3. Execute: Set-ExecutionPolicy -Scope Process Bypass
+4. Execute: .\CONFIGURAR-SUPABASE.ps1
+5. Informe o e-mail que será o administrador.
+6. Quando o Supabase CLI pedir a senha do banco, digite a senha definida ao criar o projeto (não a compartilhe).
+7. O script aplica a migração SQL automaticamente.
+
+PUBLICAÇÃO
+Os arquivos precisam ser publicados no GitHub Pages. Não coloque Secret/service_role keys no repositório.
+A chave sb_publishable incluída é pública por projeto, e a segurança depende das políticas RLS da migração.
+
+ADMIN
+Depois de publicar, abra /admin.html, use o e-mail autorizado e crie uma senha. Se a confirmação de e-mail estiver habilitada, confirme o e-mail e entre.
+
+IMPORTANTE
+Este pacote não foi executado contra a sua conta Supabase nem publicado no GitHub. O script realiza a configuração quando executado no computador conectado à sua conta. A conta admin só passa a funcionar após a migração e a confirmação do e-mail.
