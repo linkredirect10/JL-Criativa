@@ -22,7 +22,7 @@ const visualCatalogCorrections={
   2: {category:"Acessórios e utilidades",name:"Lápis com nome personalizado",description:"Lápis decorados com nomes em relevo. Uma opção personalizada para material escolar e presentes."},
   4: {category:"Artigos natalinos",name:"Snoopy com gorro de Natal",description:"Miniatura do Snoopy em versão natalina, com gorro de Papai Noel. Ideal para decorar ou presentear."},
   6: {category:"Brinquedos e miniaturas",name:"Chaveiro articulado de personagem",description:"Mini personagem articulado com argola para usar como chaveiro."},
-  7: {category:"Artigos natalinos",name:"Grinch com gorro de Natal",description:"Miniatura do Grinch em versão natalina, perfeita para decorar a casa ou montar uma coleção temática."},
+  7: {category:"Chaveiros e personalizados",name:"Chaveiro do Charmander Pokémon",description:"Chaveiro do Charmander, personagem Pokémon, com argola para levar suas chaves ou usar como acessório."},
   11: {category:"Chaveiros e personalizados",name:"Chaveiro botton educativo do alfabeto",description:"Chaveiro tipo botton com letras coloridas do alfabeto, ideal para identificação e lembrancinhas."},
   12: {category:"Natal e datas comemorativas",name:"Dupla natalina iluminada",description:"Decoração iluminada com personagens natalinos."},
   14: {category:"Brinquedos e miniaturas",name:"Dragão esqueleto articulado",description:"Dragão articulado com aparência de esqueleto."},
@@ -98,6 +98,8 @@ function applyVisualCatalogCorrections(){
   const seasonalIds=[1,4,7,9,12,15,17,18,19,21,22,23,24,25,26,40,41,43,46,47,48,49,50,53,57,58,64,65,68,84,88,95,97,100,101,105,106,108,111];
   const seasonalWords=/natal|papai noel|pres[eé]pio|boneco de neve|grinch|rena|duende|floco de neve|árvore natalina|árvore de natal/i;
   if(corrected.category==="Natal e datas comemorativas"||seasonalIds.includes(Number(corrected.id))||seasonalWords.test(`${corrected.name||""} ${corrected.description||""}`)) corrected.category="Artigos natalinos";
+  if(Number(corrected.id)===7){corrected.category="Chaveiros e personalizados";corrected.name="Chaveiro do Charmander Pokémon";corrected.description="Chaveiro do Charmander, personagem Pokémon, com argola para levar suas chaves ou usar como acessório."}
+  if(Number(corrected.id)===107) corrected.category="Fidget e sensoriais";
   if([4,6,114,118].includes(Number(corrected.id))) corrected.category="Chaveiros e personalizados";
   return corrected;
  });
