@@ -98,6 +98,7 @@ function applyVisualCatalogCorrections(){
   const seasonalIds=[1,4,7,9,12,15,17,18,19,21,22,23,24,25,26,40,41,43,46,47,48,49,50,53,57,58,64,65,68,84,88,95,97,100,101,105,106,108,111];
   const seasonalWords=/natal|papai noel|pres[eé]pio|boneco de neve|grinch|rena|duende|floco de neve|árvore natalina|árvore de natal/i;
   if(corrected.category==="Natal e datas comemorativas"||seasonalIds.includes(Number(corrected.id))||seasonalWords.test(`${corrected.name||""} ${corrected.description||""}`)) corrected.category="Artigos natalinos";
+  if([4,6,114,118].includes(Number(corrected.id))) corrected.category="Chaveiros e personalizados";
   return corrected;
  });
 }
