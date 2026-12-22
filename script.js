@@ -99,11 +99,12 @@ function applyVisualCatalogCorrections(){
   const seasonalWords=/natal|papai noel|pres[eé]pio|boneco de neve|grinch|rena|duende|floco de neve|árvore natalina|árvore de natal/i;
   if(corrected.category==="Natal e datas comemorativas"||seasonalIds.includes(Number(corrected.id))||seasonalWords.test(`${corrected.name||""} ${corrected.description||""}`)) corrected.category="Artigos natalinos";
   if(Number(corrected.id)===7){corrected.category="Chaveiros e personalizados";corrected.name="Chaveiro do Charmander Pokémon";corrected.description="Chaveiro do Charmander, personagem Pokémon, com argola para levar suas chaves ou usar como acessório."}
-  if(Number(corrected.id)===120){corrected.category="Artigos natalinos";corrected.name="Bonequinhos decorativos de Natal";corrected.description="Coleção de pequenos personagens natalinos decorativos, ideal para enfeitar a casa ou presentear."}
-  if(Number(corrected.id)===6){corrected.category="Artigos natalinos";corrected.name="Enfeites de árvore de Natal";corrected.description="Enfeites decorativos para pendurar e personalizar a árvore de Natal."}
-  if(Number(corrected.id)===4){corrected.category="Brinquedos e miniaturas";corrected.name="Brinquedo articulado flexível";corrected.description="Brinquedo articulado e flexível, feito para movimentar e brincar."}
+  if(Number(corrected.id)===4){corrected.category="Fidget e sensoriais";corrected.name="Fidget flexível";corrected.description="Brinquedo sensorial flexível para movimentar e manipular com as mãos."}
+  if(Number(corrected.id)===6){corrected.category="Brinquedos e miniaturas";corrected.name="Estrela-do-mar articulada";corrected.description="Brinquedo articulado em formato de estrela-do-mar, para brincar e colecionar."}
+  if(Number(corrected.id)===117){corrected.category="Artigos natalinos";corrected.name="Bonequinhos decorativos de Natal";corrected.description="Coleção de pequenos personagens natalinos decorativos, ideal para enfeitar a casa ou presentear."}
+  if(Number(corrected.id)===118){corrected.category="Artigos natalinos";corrected.name="Enfeites de árvore de Natal";corrected.description="Enfeites decorativos para pendurar e personalizar a árvore de Natal."}
   if(Number(corrected.id)===107) corrected.category="Fidget e sensoriais";
-  if([4,6,114,118].includes(Number(corrected.id))) corrected.category="Chaveiros e personalizados";
+  if(Number(corrected.id)===114) corrected.category="Chaveiros e personalizados";
   return corrected;
  });
 }
