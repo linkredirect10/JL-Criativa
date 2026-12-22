@@ -6,7 +6,7 @@ async function loadOnlineProducts(){
  try{
   const {data,error}=await window.jlSupabase.from('products').select('id,name,category,description,customizable,image,visible').eq('visible',true).order('id');
   if(error) throw error;
-  if(Array.isArray(data) && data.length) products=data;
+  if(Array.isArray(data) && data.length) products=[...data,...defaultProducts.filter(p=>p.id===113&&!data.some(item=>Number(item.id)===113))];
   renderProducts();
  }catch(err){
   console.warn('Catálogo online indisponível; usando catálogo incluído no site.',err);
