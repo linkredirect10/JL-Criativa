@@ -80,3 +80,21 @@
     max-width:92%!important;
   }
 }
+
+
+/* Aumenta a logo da área principal em 30% sobre o tamanho atual */
+.hero-art{overflow:visible!important}
+.hero-art img{
+  width:120%!important;
+  height:120%!important;
+  max-width:none!important;
+  object-fit:contain!important;
+}
+@media(max-width:650px){
+  .hero-art{overflow:visible!important}
+  .hero-art img{
+    width:120%!important;
+    height:120%!important;
+    max-width:none!important;
+  }
+}
