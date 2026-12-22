@@ -19,3 +19,10 @@
   .art-label{left:0;top:0;max-width:82%;font-size:7px}
   .floating-tag{right:0;bottom:0;padding:10px 13px}
 }
+
+
+/* Logo principal reduzida em mais 50% */
+.hero-art img{width:39%;height:39%;max-width:39%;object-fit:contain;padding:0}
+@media(max-width:650px){
+  .hero-art img{width:39%;height:39%;max-width:39%;object-fit:contain;padding:0}
+}
