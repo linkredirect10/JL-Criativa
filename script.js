@@ -20,9 +20,9 @@ async function loadOnlineProducts(){
 // Revisão visual do catálogo: categorias e descrições alinhadas às fotos reais.
 const visualCatalogCorrections={
   2: {category:"Acessórios e utilidades",name:"Lápis com nome personalizado",description:"Lápis decorados com nomes em relevo. Uma opção personalizada para material escolar e presentes."},
-  4: {category:"Brinquedos e miniaturas",name:"Personagem natalino Snoopy",description:"Miniatura do Snoopy com roupa de Papai Noel, ideal para coleção e decoração de Natal."},
+  4: {category:"Artigos natalinos",name:"Snoopy com gorro de Natal",description:"Miniatura do Snoopy em versão natalina, com gorro de Papai Noel. Ideal para decorar ou presentear."},
   6: {category:"Brinquedos e miniaturas",name:"Chaveiro articulado de personagem",description:"Mini personagem articulado com argola para usar como chaveiro."},
-  7: {category:"Natal e datas comemorativas",name:"Grinch natalino",description:"Miniatura do Grinch com gorro de Natal."},
+  7: {category:"Artigos natalinos",name:"Grinch com gorro de Natal",description:"Miniatura do Grinch em versão natalina, perfeita para decorar a casa ou montar uma coleção temática."},
   11: {category:"Chaveiros e personalizados",name:"Chaveiro botton educativo do alfabeto",description:"Chaveiro tipo botton com letras coloridas do alfabeto, ideal para identificação e lembrancinhas."},
   12: {category:"Natal e datas comemorativas",name:"Dupla natalina iluminada",description:"Decoração iluminada com personagens natalinos."},
   14: {category:"Brinquedos e miniaturas",name:"Dragão esqueleto articulado",description:"Dragão articulado com aparência de esqueleto."},
@@ -37,7 +37,7 @@ const visualCatalogCorrections={
   34: {category:"Brinquedos e miniaturas",name:"Brinquedo voador de puxar cordão",description:"Brinquedo que ganha impulso e voa quando o cordão é puxado."},
   37: {category:"Fidget e sensoriais",name:"Brinquedo articulado para os dedos",description:"Acessório sensorial de movimento para brincar e exercitar os dedos."},
   38: {category:"Fidget e sensoriais",name:"Blocos sensoriais articulados",description:"Peças articuladas para apertar, dobrar e movimentar."},
-  45: {category:"Decoração e casa",name:"Vasos decorativos em formato de rena",description:"Vasos decorativos com design inspirado em renas."},
+  45: {category:"Artigos natalinos",name:"Vasinhos decorativos de rena",description:"Vasinhos decorativos em formato de rena, ideais para compor a decoração de Natal."},
   48: {category:"Natal e datas comemorativas",name:"Enfeites natalinos com nomes",description:"Peças decorativas de Natal personalizadas com nomes."},
   49: {category:"Natal e datas comemorativas",name:"Enfeite natalino mola",description:"Decoração de Natal em formato de mola com gorros decorativos."},
   50: {category:"Natal e datas comemorativas",name:"Árvores natalinas articuladas",description:"Árvores de Natal decorativas com estrutura flexível."},
@@ -83,7 +83,7 @@ const visualCatalogCorrections={
   101: {category:"Natal e datas comemorativas",name:"Presépio decorativo em arco",description:"Presépio com personagens e animais em composição decorativa."},
   102: {category:"Fidget e sensoriais",name:"Fidget Twisty espiral",description:"Brinquedo sensorial que se transforma e movimenta."},
   103: {category:"Brinquedos e miniaturas",name:"Mini animais articulados",description:"Miniaturas de animais para brincar e colecionar."},
-  105: {category:"Brinquedos e miniaturas",name:"Grinch articulado",description:"Miniatura articulada do Grinch."},
+  105: {category:"Artigos natalinos",name:"Grinch articulado de Natal",description:"Personagem Grinch articulado com gorro natalino, para decoração temática ou presente."},
   106: {category:"Natal e datas comemorativas",name:"Boneco de neve decorativo",description:"Miniatura de boneco de neve para decoração."},
   107: {category:"Fidget e sensoriais",name:"Painel fidget multissensorial",description:"Painel com botões, engrenagens e mecanismos para manipular."},
   108: {category:"Natal e datas comemorativas",name:"Árvores de Natal decorativas",description:"Conjunto de árvores natalinas em diferentes tamanhos."},
@@ -93,7 +93,13 @@ const visualCatalogCorrections={
   112: {category:"Fidget e sensoriais",name:"Fidget estrela com lápis",description:"Peça em formato de estrela com espaços para lápis e movimento sensorial."}
 };
 function applyVisualCatalogCorrections(){
- products=products.map(p=>visualCatalogCorrections[Number(p.id)]?{...p,...visualCatalogCorrections[Number(p.id)]}:p);
+ products=products.map(p=>{
+  const corrected=visualCatalogCorrections[Number(p.id)]?{...p,...visualCatalogCorrections[Number(p.id)]}:p;
+  const seasonalIds=[1,4,7,9,12,15,17,18,19,21,22,23,24,25,26,40,41,43,46,47,48,49,50,53,57,58,64,65,68,84,88,95,97,100,101,105,106,108,111];
+  const seasonalWords=/natal|papai noel|pres[eé]pio|boneco de neve|grinch|rena|duende|floco de neve|árvore natalina|árvore de natal/i;
+  if(corrected.category==="Natal e datas comemorativas"||seasonalIds.includes(Number(corrected.id))||seasonalWords.test(`${corrected.name||""} ${corrected.description||""}`)) corrected.category="Artigos natalinos";
+  return corrected;
+ });
 }
 
 let cart=[];
