@@ -16,9 +16,16 @@ async function loadOnlineProducts(){
 }
 let cart=[];
 const grid=document.getElementById('productGrid');
-function renderProducts(category='todos'){
- const shown=products.filter(p=>category==='todos'||p.category===category);
- grid.innerHTML=shown.map(p=>`<article class="product-card" data-product="${p.id}"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.customizable?'PERSONALIZÁVEL':p.category.toUpperCase()}</span></div><div class="product-info"><div class="product-category">${p.category}</div><h3>${p.name}</h3><p class="product-description">${p.description}</p>${p.customizable?'<p class="custom-note">✳ Personalize cores, nome ou detalhes conforme sua preferência.</p>':''}<div class="product-bottom"><span class="quote-label">Solicite orçamento</span><button class="add-btn" data-add="${p.id}" aria-label="Adicionar ${p.name} à lista de orçamento">+</button></div></div></article>`).join('');
+let activeCategory='todos';
+let searchTerm='';
+function renderProducts(){
+ const normalized=searchTerm.trim().toLocaleLowerCase('pt-BR');
+ const shown=products.filter(p=>(activeCategory==='todos'||p.category===activeCategory)&&(!normalized||[p.name,p.category,p.description].some(v=>(v||'').toLocaleLowerCase('pt-BR').includes(normalized))));
+ grid.innerHTML=shown.length?shown.map(p=>`<article class="product-card" data-product="${p.id}"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.customizable?'PERSONALIZÁVEL':p.category.toUpperCase()}</span></div><div class="product-info"><div class="product-category">${p.category}</div><h3>${p.name}</h3><p class="product-description">${p.description}</p>${p.customizable?'<p class="custom-note">✳ Personalize cores, nome ou detalhes conforme sua preferência.</p>':''}<div class="product-bottom"><span class="quote-label">Solicite orçamento</span><button class="add-btn" data-add="${p.id}" aria-label="Adicionar ${p.name} à lista de orçamento">+</button></div></div></article>`).join(''):'<div class="no-products"><strong>Não encontramos esse produto.</strong><span>Tente outra palavra ou escolha “Ver tudo”.</span><button type="button" id="clearProductSearch">Limpar busca</button></div>';
+ const status=document.getElementById('catalogStatus');
+ if(status) status.textContent=normalized?`${shown.length} resultado(s) para “${searchTerm}”`:`${shown.length} produto(s) disponíveis`;
+ const clear=document.getElementById('clearProductSearch');
+ if(clear) clear.onclick=()=>{searchTerm='';document.getElementById('productSearch').value='';renderProducts()};
 }
 function renderCart(){
  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
@@ -28,7 +35,8 @@ function renderCart(){
 }
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const p=products.find(x=>x.id===Number(b.dataset.add));const found=cart.find(x=>x.id===p.id);found?found.qty++:cart.push({...p,qty:1});renderCart();b.textContent='✓';setTimeout(()=>b.textContent='+',700)});
 document.getElementById('cartItems').addEventListener('click',e=>{const inc=e.target.dataset.inc,dec=e.target.dataset.dec;if(inc)cart.find(x=>x.id===Number(inc)).qty++;if(dec){const item=cart.find(x=>x.id===Number(dec));item.qty--;if(item.qty<=0)cart=cart.filter(x=>x.id!==item.id)}renderCart()});
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderProducts(b.dataset.category)});
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderProducts()});
+document.getElementById('productSearch').addEventListener('input',e=>{searchTerm=e.target.value;renderProducts()});
 const drawer=document.getElementById('cartDrawer'),overlay=document.getElementById('overlay');function openCart(){drawer.classList.add('show');overlay.classList.add('show')}function closePanels(){drawer.classList.remove('show');overlay.classList.remove('show');document.getElementById('accountModal').classList.remove('show')}
 document.getElementById('openCart').onclick=openCart;document.getElementById('closeCart').onclick=closePanels;overlay.onclick=closePanels;
 document.getElementById('checkoutBtn').onclick=()=>{if(!cart.length){alert('Adicione pelo menos um produto à lista antes de solicitar o orçamento.');return}const lines=cart.map(x=>`• ${x.name} — ${x.qty} unidade(s)${x.customizable?' — desejo personalizar':''}`);const message=['Olá! Gostaria de solicitar um orçamento com a JL Criativa.','',...lines,'','Por favor, me informe o valor, prazo e opções de personalização.'];window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message.join('\n'))}`,'_blank','noopener')};
