@@ -47,3 +47,20 @@
 @media(max-width:650px){
   .hero-art .floating-tag{right:2px!important;bottom:2px!important}
 }
+
+
+/* Correção solicitada: tamanho anterior da logo e sem painel amarelo */
+.hero-art .art-glow{display:none!important}
+.hero-art img{
+  width:78%!important;
+  height:78%!important;
+  max-width:78%!important;
+  object-fit:contain!important;
+}
+@media(max-width:650px){
+  .hero-art img{
+    width:78%!important;
+    height:78%!important;
+    max-width:78%!important;
+  }
+}
