@@ -241,3 +241,6 @@ footer>a:last-child{color:var(--blue)}
  .custom-banner{border-radius:18px}
  .product-card{border-radius:12px}
 }
+
+/* Remove selo flutuante antigo sobre o banner; o selo já faz parte da nova arte. */
+.hero-art .floating-tag{display:none!important}
