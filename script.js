@@ -107,6 +107,7 @@ function applyVisualCatalogCorrections(){
   if(Number(corrected.id)===20){corrected.category="Artigos natalinos";corrected.name="Enfeites redondos para árvore de Natal";corrected.description="Enfeites natalinos redondos e personalizados para pendurar na árvore de Natal."}
   if(Number(corrected.id)===120){corrected.category="Artigos natalinos";corrected.name="Bonequinhos natalinos colecionáveis";corrected.description="Coleção de bonequinhos de Natal em miniatura, ideais para colecionar, decorar ou presentear."}
   if(Number(corrected.id)===89){corrected.category="Fidget e sensoriais";corrected.name="Estrelas geométricas sensoriais";corrected.description="Brinquedo sensorial geométrico para manipular com as mãos e explorar movimentos."}
+  if(corrected.category==="Acessórios e utilidades") corrected.category="Papelaria e volta às aulas";
   if(Number(corrected.id)===119){corrected.category="Artigos natalinos";corrected.name="Árvore de Natal decorativa com enfeite";corrected.description="Enfeite decorativo em formato de árvore de Natal, com esfera ornamental, ideal para decorar mesas e ambientes."}
   if(Number(corrected.id)===114) corrected.category="Chaveiros e personalizados";
   return corrected;
