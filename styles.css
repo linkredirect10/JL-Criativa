@@ -180,3 +180,64 @@
  .category-arrow{display:none}
 }
 @media(max-width:390px){.category-panel .filters{grid-template-columns:1fr}}
+
+
+/* Identidade visual 2026 — JL Criativa */
+:root{--navy:#10066f;--navy2:#1b0aa5;--blue:#087cf0;--orange:#ff6500;--yellow:#ffb800;--ink:#17152b;--muted:#68677b;--paper:#f5f7ff;--line:#e3e7f4}
+body{background:#fff;color:var(--ink)}
+.topbar{background:#fff;border-bottom:2px solid #e9edff;box-shadow:0 4px 18px #10066f0a}
+.brand{color:var(--navy)}
+.brand small{color:#65658a}
+.topbar nav a:hover,.text-link:hover{color:var(--orange)}
+.cart-btn,.primary{background:var(--navy);color:#fff}
+.cart-btn:hover,.primary:hover{background:var(--blue)}
+.cart-btn span{background:var(--orange);color:#fff}
+.hero{background:linear-gradient(125deg,#f5f7ff 0%,#fff 58%,#fff3e8 100%)}
+.eyebrow{color:var(--blue)}
+.eyebrow i{background:var(--orange)}
+h1,h2,h3{color:var(--navy)}
+h1 em,h2 em{color:var(--orange)}
+.hero-art{background:linear-gradient(145deg,#10066f 0%,#2110a9 68%,#087cf0 100%);border:5px solid var(--orange);border-radius:28px;box-shadow:0 22px 55px #10066f26}
+.hero-art img{border-radius:20px}
+.art-glow{display:none!important}
+.art-label{background:var(--orange);color:#fff;border-radius:0 0 10px 0}
+.floating-tag{border:2px solid var(--orange);border-radius:14px;color:var(--navy)}
+.floating-tag b{color:var(--blue)}
+.trust-row{background:#fff;border-bottom:1px solid var(--line)}
+.trust-row b{color:var(--orange)}
+.section-heading h2,.about h2,.newsletter h2{color:var(--navy)}
+.catalog-search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #087cf01a}
+.category-panel{border:1px solid #dfe5fb;background:linear-gradient(135deg,#f7f8ff,#fff)}
+.category-panel-head h3{color:var(--navy)}
+.category-icon{background:#e9efff;color:var(--blue)}
+.filter.active,.filter:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.filter.active .category-icon,.filter:hover .category-icon{background:var(--orange);color:#fff}
+.product-card{border-color:#e2e6f3;border-radius:14px;box-shadow:0 5px 20px #10066f08}
+.product-card:hover{box-shadow:0 16px 35px #10066f18;border-color:#b9c8f6}
+.product-tag{background:var(--orange);color:#fff;border-radius:5px}
+.add-btn{background:var(--blue)}
+.add-btn:hover{background:var(--orange)}
+.custom-banner{background:linear-gradient(120deg,#10066f,#2110a9 65%,#087cf0);border:2px solid var(--orange);border-radius:24px}
+.eyebrow.light{color:#ffd36a}
+.custom-banner h2 em{color:#ffb800}
+.light-btn{background:var(--orange);color:#fff;border-radius:8px}
+.light-btn:hover{background:var(--yellow);color:var(--navy)}
+.custom-stamp{border-color:#ffffff66}
+.custom-stamp b{color:var(--yellow)}
+.custom-stamp span{color:var(--orange)}
+.about{background:linear-gradient(110deg,#f4f6ff,#fff)}
+.about-symbol{background:#10066f;border:3px solid var(--orange);border-radius:24px}
+.newsletter{background:#fff}
+footer{background:#f7f8ff;border-color:#e3e7f4}
+footer>a:last-child{color:var(--blue)}
+.cart-drawer{border-left:4px solid var(--orange)}
+.close-btn{color:var(--navy)}
+.modal{border:2px solid #e5e9fb;border-top:5px solid var(--orange);border-radius:16px}
+.modal input:focus{outline:2px solid #087cf055;border-color:var(--blue)}
+@media(max-width:650px){
+ .hero{background:linear-gradient(160deg,#f5f7ff,#fff 65%,#fff1e5)}
+ .hero-art{border-radius:20px;border-width:4px}
+ .topbar nav{background:#fff;border-top:3px solid var(--orange)}
+ .custom-banner{border-radius:18px}
+ .product-card{border-radius:12px}
+}
