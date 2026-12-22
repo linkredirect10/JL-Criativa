@@ -64,3 +64,19 @@
     max-width:78%!important;
   }
 }
+
+
+/* Aumenta novamente a logo principal */
+.hero-art img{
+  width:92%!important;
+  height:92%!important;
+  max-width:92%!important;
+  object-fit:contain!important;
+}
+@media(max-width:650px){
+  .hero-art img{
+    width:92%!important;
+    height:92%!important;
+    max-width:92%!important;
+  }
+}
