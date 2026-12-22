@@ -98,3 +98,18 @@
     max-width:none!important;
   }
 }
+
+
+/* Ajuste fino: reduz a logo principal em 10% */
+.hero-art img{
+  width:108%!important;
+  height:108%!important;
+  max-width:none!important;
+}
+@media(max-width:650px){
+  .hero-art img{
+    width:108%!important;
+    height:108%!important;
+    max-width:none!important;
+  }
+}
