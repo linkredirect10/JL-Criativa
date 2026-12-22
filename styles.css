@@ -26,3 +26,24 @@
 @media(max-width:650px){
   .hero-art img{width:39%;height:39%;max-width:39%;object-fit:contain;padding:0}
 }
+
+
+/* Remove o painel amarelo e deixa o selo 100% sem fundo */
+.hero-art .art-glow{display:none!important}
+.hero-art .floating-tag{
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:0!important;
+  right:0!important;
+  bottom:0!important;
+  align-items:flex-end;
+  z-index:3;
+}
+.hero-art .floating-tag b,
+.hero-art .floating-tag span{
+  background:transparent!important;
+  text-shadow:0 1px 3px #ffffff;
+}
+@media(max-width:650px){
+  .hero-art .floating-tag{right:2px!important;bottom:2px!important}
+}
