@@ -4,3 +4,18 @@
 /* Catálogo real JL Criativa */
 .catalog-note{font-size:12px;line-height:1.7;color:var(--muted);margin:-8px 0 22px}.product-image{height:225px}.product-image img{object-fit:contain;padding:7px;background:#f5f6f8}.product-info{min-height:205px;display:flex;flex-direction:column}.product-description{font-size:11px;line-height:1.55;color:var(--muted);margin:2px 0 8px}.custom-note{font-size:10px;line-height:1.5;color:#a85b18;background:#fff7e9;border-left:2px solid var(--orange);padding:7px 8px;margin:3px 0 8px}.quote-label{font-size:11px;font-weight:700;color:var(--blue)}.product-bottom{margin-top:auto;padding-top:12px}.product-tag{max-width:calc(100% - 20px);font-size:8px}.filters{flex-wrap:wrap}.cart-bottom .total-line b{font-size:17px}.cart-row small{line-height:1.45}
 @media(max-width:650px){.product-image{height:165px}.product-info{min-height:215px}.filters{flex-wrap:nowrap}.product-description{font-size:10px}}
+
+
+/* Ajuste final da marca no celular */
+.hero-art{min-width:0;overflow:hidden}
+.hero-art img{display:block;width:78%;height:78%;max-width:78%;object-fit:contain;padding:0;background:transparent;box-shadow:none}
+.brand-logo{object-fit:contain;background:#fff}
+.about-symbol{background:transparent}
+.about-symbol img{object-fit:contain;padding:8px}
+@media(max-width:650px){
+  .hero-art{height:230px!important;width:100%;margin:12px 0 0;overflow:hidden}
+  .hero-art img{width:78%;height:78%;max-width:78%;padding:0;object-fit:contain}
+  .art-glow{width:76%;height:78%;right:5%;top:4%}
+  .art-label{left:0;top:0;max-width:82%;font-size:7px}
+  .floating-tag{right:0;bottom:0;padding:10px 13px}
+}
