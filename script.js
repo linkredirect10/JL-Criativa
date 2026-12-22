@@ -7,13 +7,95 @@ async function loadOnlineProducts(){
   const {data,error}=await window.jlSupabase.from('products').select('id,name,category,description,customizable,image,visible').eq('visible',true).order('id');
   if(error) throw error;
   if(Array.isArray(data) && data.length) products=[...data,...defaultProducts.filter(p=>!data.some(item=>Number(item.id)===p.id))];
+  applyVisualCatalogCorrections();
   renderProducts();
  }catch(err){
   console.warn('Catálogo online indisponível; usando catálogo incluído no site.',err);
   products=defaultProducts;
+  applyVisualCatalogCorrections();
   renderProducts();
  }
 }
+
+// Revisão visual do catálogo: categorias e descrições alinhadas às fotos reais.
+const visualCatalogCorrections={
+  2: {category:"Acessórios e utilidades",name:"Lápis com nome personalizado",description:"Lápis decorados com nomes em relevo. Uma opção personalizada para material escolar e presentes."},
+  4: {category:"Brinquedos e miniaturas",name:"Personagem natalino Snoopy",description:"Miniatura do Snoopy com roupa de Papai Noel, ideal para coleção e decoração de Natal."},
+  6: {category:"Brinquedos e miniaturas",name:"Chaveiro articulado de personagem",description:"Mini personagem articulado com argola para usar como chaveiro."},
+  7: {category:"Natal e datas comemorativas",name:"Grinch natalino",description:"Miniatura do Grinch com gorro de Natal."},
+  11: {category:"Chaveiros e personalizados",name:"Chaveiro botton educativo do alfabeto",description:"Chaveiro tipo botton com letras coloridas do alfabeto, ideal para identificação e lembrancinhas."},
+  12: {category:"Natal e datas comemorativas",name:"Dupla natalina iluminada",description:"Decoração iluminada com personagens natalinos."},
+  14: {category:"Brinquedos e miniaturas",name:"Dragão esqueleto articulado",description:"Dragão articulado com aparência de esqueleto."},
+  15: {category:"Natal e datas comemorativas",name:"Enfeite natalino para porta",description:"Silhueta decorativa de Papai Noel e renas para colocar na porta."},
+  19: {category:"Natal e datas comemorativas",name:"Papai Noel decorativo em dupla",description:"Duas figuras natalinas alongadas para decoração."},
+  21: {category:"Natal e datas comemorativas",name:"Papai Noel decorativo de parede",description:"Enfeite natalino do Papai Noel para pendurar."},
+  26: {category:"Natal e datas comemorativas",name:"Árvores natalinas articuladas",description:"Mini árvores de Natal com partes articuladas."},
+  28: {category:"Fidget e sensoriais",name:"Gadget sensorial de movimento",description:"Brinquedo sensorial para manipular, girar e movimentar com as mãos."},
+  31: {category:"Brinquedos e miniaturas",name:"Arraias articuladas",description:"Miniaturas de arraias articuladas em cores variadas."},
+  32: {category:"Brinquedos e miniaturas",name:"Lagarta articulada",description:"Criatura articulada e flexível para brincar."},
+  33: {category:"Brinquedos e miniaturas",name:"Aranhas articuladas coloridas",description:"Miniaturas de aranhas articuladas em várias cores."},
+  34: {category:"Brinquedos e miniaturas",name:"Brinquedo voador de puxar cordão",description:"Brinquedo que ganha impulso e voa quando o cordão é puxado."},
+  37: {category:"Fidget e sensoriais",name:"Brinquedo articulado para os dedos",description:"Acessório sensorial de movimento para brincar e exercitar os dedos."},
+  38: {category:"Fidget e sensoriais",name:"Blocos sensoriais articulados",description:"Peças articuladas para apertar, dobrar e movimentar."},
+  45: {category:"Decoração e casa",name:"Vasos decorativos em formato de rena",description:"Vasos decorativos com design inspirado em renas."},
+  48: {category:"Natal e datas comemorativas",name:"Enfeites natalinos com nomes",description:"Peças decorativas de Natal personalizadas com nomes."},
+  49: {category:"Natal e datas comemorativas",name:"Enfeite natalino mola",description:"Decoração de Natal em formato de mola com gorros decorativos."},
+  50: {category:"Natal e datas comemorativas",name:"Árvores natalinas articuladas",description:"Árvores de Natal decorativas com estrutura flexível."},
+  51: {category:"Chaveiros e personalizados",name:"Chaveiros articulados com nomes",description:"Chaveiros personalizados com nomes em letras articuladas."},
+  52: {category:"Brinquedos e miniaturas",name:"Personagem Sonic",description:"Miniatura do personagem Sonic para brincar ou colecionar."},
+  53: {category:"Natal e datas comemorativas",name:"Urso polar natalino",description:"Miniatura de urso com gorro de Natal."},
+  54: {category:"Fidget e sensoriais",name:"Magic Spinner",description:"Brinquedo de equilíbrio e giro para brincar."},
+  57: {category:"Natal e datas comemorativas",name:"Anjo iluminado",description:"Luminária decorativa em formato de anjo."},
+  58: {category:"Natal e datas comemorativas",name:"Enfeites natalinos variados",description:"Conjunto de enfeites coloridos para decoração de Natal."},
+  59: {category:"Fidget e sensoriais",name:"Omnifold articulado",description:"Brinquedo geométrico dobrável e articulado para manipular."},
+  60: {category:"Brinquedos e miniaturas",name:"Arraias articuladas coloridas",description:"Miniaturas de arraias articuladas em diferentes cores."},
+  61: {category:"Brinquedos e miniaturas",name:"Boneco articulado com acessórios",description:"Figura articulada acompanhada de acessórios para brincar."},
+  63: {category:"Chaveiros e personalizados",name:"Botton personalizado do ABC",description:"Peça personalizada com letras do alfabeto e área central para foto ou identificação."},
+  64: {category:"Natal e datas comemorativas",name:"Letreiro Feliz Natal",description:"Enfeite de mesa com mensagem de Feliz Natal."},
+  66: {category:"Brinquedos e miniaturas",name:"Dragão flexível articulado",description:"Criatura articulada e flexível para brincar."},
+  67: {category:"Brinquedos e miniaturas",name:"Arraias flexíveis",description:"Miniaturas de arraias articuladas para brincar."},
+  68: {category:"Natal e datas comemorativas",name:"Rena decorativa",description:"Miniatura de rena para decoração natalina."},
+  69: {category:"Brinquedos e miniaturas",name:"Caranguejo articulado",description:"Miniatura de caranguejo para brincar."},
+  70: {category:"Brinquedos e miniaturas",name:"Dinossauro articulado",description:"Miniatura de dinossauro com partes articuladas."},
+  71: {category:"Fidget e sensoriais",name:"Blocos fidget articulados",description:"Peças de encaixe e movimento para manipular com as mãos."},
+  73: {category:"Chaveiros e personalizados",name:"Chaveiro porta-foto personalizado",description:"Chaveiro com espaço para foto e detalhes personalizados."},
+  74: {category:"Brinquedos e miniaturas",name:"Baleia articulada",description:"Miniatura de baleia flexível para brincar."},
+  75: {category:"Brinquedos e miniaturas",name:"Homem-Aranha articulado",description:"Figura articulada do Homem-Aranha."},
+  77: {category:"Fidget e sensoriais",name:"Fidget espiral flexível",description:"Peça sensorial em espiral para movimentar e manipular."},
+  78: {category:"Chaveiros e personalizados",name:"Chaveiros clicker com letras",description:"Chaveiros com teclas de letras para clicar e personalizar."},
+  79: {category:"Fidget e sensoriais",name:"Bao Buns articulados",description:"Miniaturas sensoriais com partes móveis para apertar e manipular."},
+  80: {category:"Acessórios e utilidades",name:"Suportes para botton 32 mm",description:"Bases e suportes para montagem de bottons de 32 mm."},
+  82: {category:"Fidget e sensoriais",name:"Brinquedo multissensorial 12 em 1",description:"Painel com diferentes mecanismos e texturas para explorar com as mãos."},
+  83: {category:"Chaveiros e personalizados",name:"Chaveiros de cachorrinho articulado",description:"Chaveiros com miniaturas de cachorrinhos articulados."},
+  84: {category:"Natal e datas comemorativas",name:"Porta-foto natalino",description:"Porta-foto decorativo em formato de árvore de Natal."},
+  86: {category:"Brinquedos e miniaturas",name:"Polvo articulado laranja",description:"Miniatura de polvo articulado."},
+  89: {category:"Decoração e casa",name:"Estrelas geométricas decorativas",description:"Conjunto de estrelas decorativas com efeito geométrico."},
+  90: {category:"Chaveiros e personalizados",name:"Chaveiros de dinossauro articulado",description:"Chaveiros com mini dinossauros articulados."},
+  91: {category:"Brinquedos e miniaturas",name:"Brinquedo voador de puxar cordão",description:"Brinquedo que ganha impulso e voa quando o cordão é puxado."},
+  92: {category:"Brinquedos e miniaturas",name:"Crocodilo flexível",description:"Miniatura de crocodilo articulado para brincar."},
+  93: {category:"Fidget e sensoriais",name:"Keycap clickers",description:"Pequenos teclados sensoriais com teclas de clique."},
+  94: {category:"Brinquedos e miniaturas",name:"Homem-Aranha articulado",description:"Figura articulada do Homem-Aranha."},
+  95: {category:"Natal e datas comemorativas",name:"Papai Noel decorativo",description:"Miniatura de Papai Noel para decoração natalina."},
+  97: {category:"Natal e datas comemorativas",name:"Gnomo de Natal",description:"Miniatura de gnomo com gorro natalino."},
+  98: {category:"Acessórios e utilidades",name:"Ponteiras decorativas para lápis",description:"Ponteiras coloridas para personalizar lápis e materiais escolares."},
+  99: {category:"Brinquedos e miniaturas",name:"Mini animais articulados",description:"Miniaturas de animais com partes articuladas."},
+  100: {category:"Natal e datas comemorativas",name:"Árvores e letreiros natalinos",description:"Peças decorativas com árvores e mensagens de Natal."},
+  101: {category:"Natal e datas comemorativas",name:"Presépio decorativo em arco",description:"Presépio com personagens e animais em composição decorativa."},
+  102: {category:"Fidget e sensoriais",name:"Fidget Twisty espiral",description:"Brinquedo sensorial que se transforma e movimenta."},
+  103: {category:"Brinquedos e miniaturas",name:"Mini animais articulados",description:"Miniaturas de animais para brincar e colecionar."},
+  105: {category:"Brinquedos e miniaturas",name:"Grinch articulado",description:"Miniatura articulada do Grinch."},
+  106: {category:"Natal e datas comemorativas",name:"Boneco de neve decorativo",description:"Miniatura de boneco de neve para decoração."},
+  107: {category:"Fidget e sensoriais",name:"Painel fidget multissensorial",description:"Painel com botões, engrenagens e mecanismos para manipular."},
+  108: {category:"Natal e datas comemorativas",name:"Árvores de Natal decorativas",description:"Conjunto de árvores natalinas em diferentes tamanhos."},
+  109: {category:"Brinquedos e miniaturas",name:"Polvo articulado rosa",description:"Miniatura de polvo flexível e articulado."},
+  110: {category:"Fidget e sensoriais",name:"Spinner sensorial",description:"Brinquedo de apertar e girar para estimular as mãos."},
+  111: {category:"Natal e datas comemorativas",name:"Presépio decorativo",description:"Miniatura de presépio para decoração natalina."},
+  112: {category:"Fidget e sensoriais",name:"Fidget estrela com lápis",description:"Peça em formato de estrela com espaços para lápis e movimento sensorial."}
+};
+function applyVisualCatalogCorrections(){
+ products=products.map(p=>visualCatalogCorrections[Number(p.id)]?{...p,...visualCatalogCorrections[Number(p.id)]}:p);
+}
+
 let cart=[];
 const grid=document.getElementById('productGrid');
 let activeCategory='todos';
