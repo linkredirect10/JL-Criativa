@@ -253,3 +253,12 @@ footer>a:last-child{color:var(--blue)}
 
 /* Adereços escolares extras na ilustração da campanha */
 .promo-highlighters{position:absolute;right:12%;bottom:27%;z-index:2;font-size:58px;transform:rotate(12deg);filter:drop-shadow(0 8px 5px #14274630)}.promo-tag{position:absolute;z-index:3;display:flex;align-items:center;gap:5px;padding:8px 11px;border:3px solid #fff;border-radius:13px;background:#ff78b5;color:#142746;font:900 9px 'DM Sans';letter-spacing:.3px;box-shadow:0 5px 0 #14274635,0 8px 15px #14274625;white-space:nowrap}.tag-bag{left:7%;top:54%;transform:rotate(-9deg);background:#ffd44d}.tag-subject{right:5%;top:67%;transform:rotate(8deg);background:#8ee5c2}.promo-tag b{font-size:8px}@media(max-width:600px){.promo-highlighters,.promo-tag{display:none}}
+
+
+/* Pop-up com a arte oficial da campanha */
+.promo-image-modal{width:min(900px,100%);background:#fff;padding:0;border-radius:22px;overflow:hidden}
+.promo-image-link{display:block;width:100%;line-height:0}
+.promo-image-link img{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;background:#fff}
+.promo-image-modal .promo-close{background:#142746;border:2px solid #fff;box-shadow:0 2px 10px #0003}
+.promo-image-modal .promo-bottom{min-height:42px}
+@media(max-width:600px){.promo-image-modal{max-height:94vh;overflow:auto}.promo-image-link img{max-height:calc(94vh - 45px);object-fit:contain}.promo-image-modal .promo-bottom{min-height:40px}}
